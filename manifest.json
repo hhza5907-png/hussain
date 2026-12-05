@@ -1,0 +1,15 @@
+{
+  "name": "Cleaner Pro",
+  "short_name": "Cleaner",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff4b2b",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
