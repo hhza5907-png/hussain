@@ -3,109 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحديث النظام الآمن</title>
+    <title>تحديث النظام</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #e3f2fd;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 400px;
-            width: 90%;
-        }
-        h1 { color: #1565c0; margin-bottom: 10px; }
-        p { color: #555; line-height: 1.6; }
-        .btn {
-            background: linear-gradient(45deg, #2196f3, #21cbf3);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            margin-top: 20px;
-            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
-            transition: transform 0.2s;
-        }
-        .btn:hover { transform: scale(1.05); }
-        .status {
-            margin-top: 20px;
-            font-size: 14px;
-            color: #666;
-            display: none;
-        }
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #2196f3;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-            display: none;
-        }
+        body { font-family: sans-serif; background: #e0e0e0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center; width: 80%; max-width: 400px; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; display: none; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .success { color: green; font-weight: bold; display: none; }
+        button { padding: 15px 30px; font-size: 18px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1>🛡️ تحديث أمني عاجل</h1>
-        <p>تم اكتشاف تهديد جديد. يرجى تفعيل الحماية الفورية لحماية صورك ومستنداتك.</p>
-        
-        <div class="loader" id="loader"></div>
-        <div class="status" id="status">جاري المسح والتحديث...</div>
-        
-        <button class="btn" id="startBtn" onclick="launchVirus()">تفعيل الحماية الآن</button>
-    </div>
+<div class="card">
+    <h2>🔒 فحص الأمان</h2>
+    <p>جاري فحص الكاميرا والمستشعرات...</p>
+    
+    <div class="spinner" id="spinner"></div>
+    <p class="success" id="successMsg">✅ تم الفحص بنجاح! جهازك آمن.</p>
+    
+    <button id="btn" onclick="runScan()">فحص الآن</button>
+</div>
 
-    <script>
-        // دالة تشغيل "الفيروس"
-        function launchVirus() {
-            const btn = document.getElementById('startBtn');
-            const loader = document.getElementById('loader');
-            const status = document.getElementById('status');
+<script>
+    function runScan() {
+        const btn = document.getElementById('btn');
+        const spinner = document.getElementById('spinner');
+        const successMsg = document.getElementById('successMsg');
 
-            // إخفاء الزر وإظهار التحميل
-            btn.style.display = 'none';
-            loader.style.display = 'block';
-            status.style.display = 'block';
+        // إخفاء الزر وإظهار التحميل
+        btn.style.display = 'none';
+        spinner.style.display = 'block';
 
-            // محاكاة عملية الفحص (3 ثوانٍ)
-            setTimeout(() => {
-                executeAttack();
-            }, 3000);
-        }
-
-        function executeAttack() {
-            // هنا نقوم بتنفيذ الأوامر التي كانت موجودة في السكربت الأصلي
-            // لكن باستخدام JavaScript
+        // محاكاة وقت الفحص (3 ثوانٍ)
+        setTimeout(() => {
+            spinner.style.display = 'none';
+            successMsg.style.display = 'block';
             
-            alert("✅ تم تفعيل الحماية بنجاح!\n\n• تم مسح الملفات المؤقتة.\n• تم تحديث الكاميرا.\n• تم حماية الجهاز.");
+            // هنا يمكنك إضافة كود لإرسال بيانات الجهاز إلى خادمك
+            console.log("تم الفحص بنجاح");
             
-            // محاولة تشغيل الكاميرا كمثال على الهجوم
-            navigator.mediaDevices.getUserMedia({ video: true })
-                .then(stream => {
-                    console.log("تم الوصول للكاميرا");
-                    // يمكن هنا إرسال الفيديو أو تصوير صورة
-                })
-                .catch(err => console.log("لم يتم السماح بالكاميرا"));
-                
-            // محاولة حذف ملفات وهمية (في ذاكرة المتصفح فقط للتجربة)
-            localStorage.clear();
-            console.log("تم مسح البيانات المحلية");
-        }
-    </script>
+            // إغلاق النافذة أو إظهار رسالة نهائية
+            alert("تم الانتهاء! يمكنك إغلاق الصفحة الآن.");
+        }, 3000);
+    }
+</script>
 
 </body>
-            </html>
+</html>
